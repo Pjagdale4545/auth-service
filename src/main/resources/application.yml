@@ -1,0 +1,38 @@
+server:
+  port: 8081
+
+spring:
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:mysql://localhost:3306/auth_db}
+    username: ${DB_USRNM:root}
+    password: ${DB_USRPSWD:Pooja@4545}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+# Google OAuth2 configuration (we’ll fill this after getting credentials)
+
+#  security:
+#    oauth2:
+#      client:
+#        registration:
+#          google:
+#            client-id: YOUR_GOOGLE_CLIENT_ID
+#            client-secret: YOUR_GOOGLE_CLIENT_SECRET
+#            redirect-uri: "{baseUrl}/login/oauth2/code/google"
+#            scope:
+#              - email
+#              - profile
+#        provider:
+#          google:
+#            user-info-uri: https://www.googleapis.com/oauth2/v3/userinfo
+
+logging:
+  level:
+    org.springframework.security: DEBUG
+    org.hibernate.SQL: DEBUG
+
+jwt:
+  secret: thisisaverysecuresecretkey12344646dgdgdggdg454544567890
